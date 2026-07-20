@@ -1,7 +1,6 @@
 "use client";
-
 import { useState, useRef } from 'react';
-import { useRouter } from 'next/navigation';
+import { useRouter } from 'next/router';
 import { motion, AnimatePresence, useInView } from 'framer-motion';
 import { CldUploadWidget } from 'next-cloudinary';
 import React from 'react';
