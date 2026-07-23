@@ -8,153 +8,218 @@ import { motion } from 'framer-motion';
 const HomePage = () => {
   const router = useRouter();
 
-  // Featured men’s essentials curated for a modern wardrobe
+  // Featured urban clothes essentials
   const products = [
     {
       _id: '1',
-      name: 'Signature Chino Pants',
-      brand: 'Harbor & Co',
-      price: 2499.00,
+      name: 'Oversized Graphic Hoodie',
+      brand: 'CHS WEAR HUB',
+      price: 3499.00,
       images: ['/number1.png'],
-      description: 'Soft stretch chinos engineered for everyday comfort and a sharp, tailored silhouette.'
+      description: 'Heavyweight cotton hoodie with bold graffiti-inspired graphics and dropped shoulders.'
     },
     {
       _id: '2',
-      name: 'Essential Oxford Shirt',
-      brand: 'Brooks Lane',
-      price: 1999.00,
+      name: 'Cargo Street Pants',
+      brand: 'CHS WEAR HUB',
+      price: 2899.00,
       images: ['/number2.png'],
-      description: 'A crisp button-down with a refined fit and premium cotton finish for work or weekends.'
+      description: 'Relaxed-fit cargos with multiple pockets, adjustable cuffs, and utility strap details.'
     },
     {
       _id: '3',
-      name: 'Modern Slim Jeans',
-      brand: 'Ridge & Co',
-      price: 2799.00,
+      name: 'Distressed Denim Jacket',
+      brand: 'CHS WEAR HUB',
+      price: 4599.00,
       images: ['/number3.png'],
-      description: 'Clean denim with a comfortable stretch that moves easily from casual to elevated looks.'
+      description: 'Vintage-wash denim jacket with heavy distressing, patches, and an oversized silhouette.'
     },
     {
       _id: '4',
-      name: 'Steel Chronograph Watch',
-      brand: 'Noble Time',
-      price: 5999.00,
+      name: 'Retro Sneakers',
+      brand: 'CHS WEAR HUB',
+      price: 5299.00,
       images: ['/number4.png'],
-      description: 'A polished timepiece designed to add a bold, confident edge to every outfit.'
+      description: 'Chunky 90s-inspired kicks with mixed materials, reflective hits, and gum soles.'
     },
     {
       _id: '5',
-      name: 'Tailored Wool Blazer',
-      brand: 'Aurelius',
-      price: 7999.00,
+      name: 'Logo Heavyweight Tee',
+      brand: 'CHS WEAR HUB',
+      price: 1799.00,
       images: ['/number1.png'],
-      description: 'Structured layering with a sleek profile for meetings, dinners, and formal occasions.'
+      description: 'Boxy-fit cotton tee with puff-print branding and raw edge details for that lived-in feel.'
     },
     {
       _id: '6',
-      name: 'Weekend Knit Polo',
-      brand: 'Northline',
-      price: 2299.00,
+      name: 'Reflective Crossbody Bag',
+      brand: 'CHS WEAR HUB',
+      price: 2199.00,
       images: ['/number2.png'],
-      description: 'A premium knit polo that blends comfort, style, and effortless polish.'
+      description: 'Tech-wear inspired utility bag with 3M reflective panels and multiple compartments.'
     }
   ];
 
   return (
-    <div className="min-h-screen bg-gray-50 pt-24">
-      {/* Hero Section - Updated layout */}
-      <div className="relative bg-gray-900 w-full">
-        {/* Text content with backdrop blur */}
-        <div className="relative z-10 w-full bg-gray-900/80 backdrop-blur-sm py-16 sm:py-24 lg:py-32">
+    <div className="min-h-screen bg-black pt-24">
+      {/* Hero Section - Urban clothes aesthetic with CHS WEAR HUB */}
+      <div className="relative bg-gray-950 w-full overflow-hidden">
+        {/* Animated gradient background */}
+        <div className="absolute inset-0 bg-gradient-to-br from-purple-900/40 via-gray-950 to-cyan-900/30" />
+        
+        {/* Animated lines pattern */}
+        <div className="absolute inset-0 opacity-10">
+          <div className="absolute inset-0 bg-[linear-gradient(45deg,transparent_25%,rgba(255,255,255,0.1)_50%,transparent_75%)] bg-[length:20px_20px] animate-pulse" />
+        </div>
+
+        {/* Text content */}
+        <div className="relative z-10 w-full py-20 sm:py-28 lg:py-36">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center">
+              <motion.div
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ delay: 0.1 }}
+                className="inline-block mb-6 px-6 py-2 bg-purple-600/20 border border-purple-500/50 rounded-full"
+              >
+                <span className="text-purple-400 text-sm font-bold tracking-widest uppercase">CHS WEAR HUB • New Drop SS24</span>
+              </motion.div>
+              
               <motion.h1 
-                initial={{ opacity: 0, y: -20 }}
+                initial={{ opacity: 0, y: -30 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.2 }}
-                className="text-4xl tracking-tight font-extrabold text-white sm:text-5xl md:text-6xl"
+                className="text-4xl tracking-tighter font-black text-white sm:text-5xl md:text-6xl lg:text-7xl"
               >
-                <span className="block">Refined Essentials</span>
-                <span className="block text-indigo-400">For Modern Men</span>
+                <span className="block bg-gradient-to-r from-purple-400 via-pink-400 to-cyan-400 bg-clip-text text-transparent">
+                  CHS WEAR HUB
+                </span>
+                <span className="block text-white mt-3 text-2xl sm:text-3xl md:text-4xl">URBAN CLOTHES</span>
               </motion.h1>
+              
               <motion.p 
                 initial={{ opacity: 0, y: -20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.4 }}
-                className="mt-3 max-w-md mx-auto text-base text-gray-300 sm:text-lg md:mt-5 md:text-xl md:max-w-3xl"
+                className="mt-6 max-w-lg mx-auto text-lg text-gray-400 sm:text-xl md:mt-8 md:max-w-2xl"
               >
-                Discover sharp tailoring, premium denim, elevated shirts, and statement watches curated for a confident everyday wardrobe.
+                Premium urban clothes that speak louder than words. Bold graphics, oversized fits, and unapologetic style for the culture.
               </motion.p>
+              
               <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.6 }}
-                className="mt-8 flex justify-center"
+                className="mt-10 flex flex-col sm:flex-row justify-center gap-4"
               >
-
+                <button 
+                  onClick={() => router.push('/pages/products-page')}
+                  className="group relative px-8 py-4 bg-purple-600 text-white font-bold text-lg rounded-none overflow-hidden transition-all duration-300 hover:bg-purple-500"
+                >
+                  <span className="relative z-10">SHOP THE DROP</span>
+                  <div className="absolute inset-0 bg-gradient-to-r from-purple-600 to-pink-600 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                </button>
+                <button 
+                  onClick={() => router.push('/pages/products-page')}
+                  className="px-8 py-4 border-2 border-white/30 text-white font-bold text-lg rounded-none hover:border-purple-400 hover:text-purple-400 transition-all duration-300"
+                >
+                  EXPLORE COLLECTION
+                </button>
               </motion.div>
             </div>
           </div>
         </div>
         
-        {/* Hero image - full width */}
-        <div className="absolute inset-0 w-full h-auto">
+        {/* Hero image overlay */}
+        <div className="absolute inset-0 w-full h-full mix-blend-overlay opacity-40">
           <Image
             src="/HeroPicture.png"
-            alt="Stylish menswear collection"
+            alt="CHS WEAR HUB urban clothes collection"
             fill
-            className="object-cover opacity-80"
+            className="object-cover"
             priority
             quality={100}
           />
         </div>
       </div>
 
-      {/* Featured Products - Improved card layout */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      {/* Brand Marquee */}
+      <div className="bg-gray-950 border-y border-gray-800 py-4 overflow-hidden">
+        <div className="flex animate-marquee whitespace-nowrap">
+          {['CHS WEAR HUB', 'URBAN CLOTHES', 'LIMITED DROPS', 'AUTHENTIC STYLE', 'BREAK THE NORM', 'STREETWEAR'].map((brand, i) => (
+            <span key={i} className="mx-8 text-2xl font-black text-gray-700 hover:text-purple-400 transition-colors duration-300 cursor-pointer">
+              {brand}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      {/* Featured Products - Urban clothes grid */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.8 }}
         >
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl">
-              Featured Collection
+          <div className="text-center mb-16">
+            <span className="text-purple-400 text-sm font-semibold tracking-[0.3em] uppercase">CHS WEAR HUB</span>
+            <h2 className="mt-4 text-4xl font-black tracking-tight text-white sm:text-5xl lg:text-6xl">
+              LATEST URBAN CLOTHES
             </h2>
-            <p className="mt-4 max-w-2xl text-xl text-gray-500 mx-auto">
-              The finest menswear essentials curated for modern style.
+            <p className="mt-6 max-w-2xl text-lg text-gray-400 mx-auto">
+              Curated urban clothes that define the culture. Limited drops, maximum impact.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
-            {products.map((product) => (
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {products.map((product, index) => (
               <motion.div
                 key={product._id}
-                whileHover={{ y: -5, scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                className="group relative bg-white rounded-lg shadow-md overflow-hidden transition-all duration-300"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.1 * index }}
+                whileHover={{ y: -5 }}
+                className="group relative bg-gray-900 rounded-none overflow-hidden border border-gray-800 hover:border-purple-500/50 transition-all duration-500 cursor-pointer"
+                onClick={() => router.push(`/product?id=${product._id}`)}
               >
-                <div className="aspect-square w-full relative bg-gray-100">
+                <div className="aspect-[3/4] w-full relative bg-gray-950 overflow-hidden">
                   <Image
                     src={product.images[0]}
                     alt={product.name}
                     fill
-                    className="object-contain p-4"
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                    className="object-cover group-hover:scale-110 transition-transform duration-700"
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   />
+                  
+                  {/* Hover overlay */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-6">
+                    <p className="text-white text-sm font-medium translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                      {product.description}
+                    </p>
+                  </div>
+
+                  {/* Badge */}
+                  <div className="absolute top-4 left-4 bg-purple-600 px-3 py-1">
+                    <span className="text-white text-xs font-bold tracking-wider">NEW</span>
+                  </div>
                 </div>
-                <div className="p-4">
-                  <h3 className="text-lg font-medium text-gray-900 mb-1">
-                    <button 
-                      onClick={() => router.push(`/product?id=${product._id}`)}
-                      className="focus:outline-none"
-                    >
-                      {product.name}
+                
+                <div className="p-5">
+                  <div className="flex justify-between items-start mb-2">
+                    <div>
+                      <h3 className="text-lg font-bold text-white mb-1 group-hover:text-purple-400 transition-colors duration-300">
+                        {product.name}
+                      </h3>
+                      <p className="text-sm text-gray-500 font-medium tracking-wider">{product.brand}</p>
+                    </div>
+                  </div>
+                  <div className="flex justify-between items-center mt-4">
+                    <p className="text-xl font-black text-white">₹{product.price.toLocaleString()}</p>
+                    <button className="w-10 h-10 bg-purple-600 flex items-center justify-center hover:bg-purple-500 transition-colors duration-300">
+                      <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-white" viewBox="0 0 20 20" fill="currentColor">
+                        <path d="M3 1a1 1 0 000 2h1.22l.305 1.222a.997.997 0 00.01.042l1.358 5.43-.893.892C3.74 11.846 4.632 14 6.414 14H15a1 1 0 000-2H6.414l1-1H14a1 1 0 00.894-.553l3-6A1 1 0 0017 3H6.28l-.31-1.243A1 1 0 005 1H3zM16 16.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zM6.5 18a1.5 1.5 0 100-3 1.5 1.5 0 000 3z" />
+                      </svg>
                     </button>
-                  </h3>
-                  <p className="text-sm text-gray-500 mb-2">{product.brand}</p>
-                  <div className="flex justify-between items-center">
-                    <p className="text-lg font-semibold text-gray-900">₹{product.price}</p>
                   </div>
                 </div>
               </motion.div>
@@ -163,78 +228,111 @@ const HomePage = () => {
 
           <div className="mt-16 text-center">
             <motion.button
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
               onClick={() => router.push('/pages/products-page')}
-              className="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md shadow-sm text-white bg-indigo-600 hover:bg-indigo-700 transition-colors duration-300"
+              className="group relative inline-flex items-center px-10 py-5 bg-transparent border-2 border-purple-500 text-purple-400 font-bold text-lg tracking-wider hover:text-white transition-colors duration-300 overflow-hidden"
             >
-              View Full Collection
-              <svg xmlns="http://www.w3.org/2000/svg" className="ml-3 -mr-1 h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
-                <path fillRule="evenodd" d="M10.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L12.586 11H5a1 1 0 110-2h7.586l-2.293-2.293a1 1 0 010-1.414z" clipRule="evenodd" />
+              <span className="relative z-10">VIEW ALL URBAN CLOTHES</span>
+              <div className="absolute inset-0 bg-purple-600 translate-x-full group-hover:translate-x-0 transition-transform duration-300" />
+              <svg xmlns="http://www.w3.org/2000/svg" className="relative z-10 ml-4 h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                <path fillRule="evenodd" d="M12.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-2.293-2.293a1 1 0 010-1.414z" clipRule="evenodd" />
               </svg>
             </motion.button>
           </div>
         </motion.div>
       </div>
 
-      {/* Features Section */}
-      <div className="bg-white py-16">
+      {/* Features Section - Urban clothes */}
+      <div className="bg-gray-950 py-20 border-t border-gray-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="lg:text-center">
-            <h2 className="text-base text-indigo-600 font-semibold tracking-wide uppercase">Why Choose Us</h2>
-            <p className="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-gray-900 sm:text-4xl">
-              Premium Menswear Experience
-            </p>
-            <p className="mt-4 max-w-2xl text-xl text-gray-500 lg:mx-auto">
-              We combine style, comfort, and quality to help you look confidently dressed every day.
+          <div className="text-center mb-16">
+            <span className="text-purple-400 text-sm font-semibold tracking-[0.3em] uppercase">CHS WEAR HUB</span>
+            <h2 className="mt-4 text-4xl font-black tracking-tight text-white sm:text-5xl">
+              WHY OUR URBAN CLOTHES ARE DIFFERENT
+            </h2>
+            <p className="mt-6 max-w-2xl text-lg text-gray-400 mx-auto">
+              We don't follow trends. We set them. Authentic urban clothes for those who dare to stand out.
             </p>
           </div>
 
-          <div className="mt-10">
-            <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-3">
-              {[
-                {
-                  name: 'Premium Fabrics',
-                  description: 'Our menswear is made with premium cotton, twill, and Italian blends for comfort and durability.',
-                  icon: 'M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z'
-                },
-                {
-                  name: 'Expert Tailoring',
-                  description: 'Each piece is designed for a refined fit, giving you polished style across every wardrobe category.',
-                  icon: 'M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z'
-                },
-                {
-                  name: 'Free Shipping',
-                  description: 'Enjoy free shipping on all orders over $50 with our fast and reliable delivery service.',
-                  icon: 'M3 3a1 1 0 000 2h18a1 1 0 100-2H3zM3 7a1 1 0 000 2h5a1 1 0 000-2H3zM3 11a1 1 0 100 2h4a1 1 0 100-2H3z'
-                },
-              ].map((feature, index) => (
-                <motion.div
-                  key={feature.name}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.1 * index }}
-                  className="pt-6"
-                >
-                  <div className="flow-root bg-gray-50 rounded-lg px-6 pb-8 h-full">
-                    <div className="-mt-6">
-                      <div>
-                        <span className="inline-flex items-center justify-center p-3 bg-indigo-500 rounded-md shadow-lg">
-                          <svg className="h-6 w-6 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d={feature.icon} />
-                          </svg>
-                        </span>
-                      </div>
-                      <h3 className="mt-8 text-lg font-medium text-gray-900 tracking-tight">{feature.name}</h3>
-                      <p className="mt-5 text-base text-gray-500">{feature.description}</p>
-                    </div>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
+          <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            {[
+              {
+                name: 'Limited Drops',
+                description: 'Exclusive urban clothes collections released in small batches. Once it\'s gone, it\'s gone forever.',
+                icon: 'M13 10V3L4 14h7v7l9-11h-7z'
+              },
+              {
+                name: 'Premium Materials',
+                description: 'Heavyweight cottons, technical fabrics, and premium hardware built to last in every piece of urban clothes.',
+                icon: 'M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z'
+              },
+              {
+                name: 'Global Shipping',
+                description: 'Free worldwide shipping on all urban clothes orders over ₹5000. We deliver the culture everywhere.',
+                icon: 'M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064'
+              },
+            ].map((feature, index) => (
+              <motion.div
+                key={feature.name}
+                initial={{ opacity: 0, x: -20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: 0.2 * index }}
+                className="group relative bg-gray-900 p-8 border border-gray-800 hover:border-purple-500/50 transition-all duration-500"
+              >
+                <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-purple-600 to-pink-600 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500" />
+                
+                <div className="flex items-center justify-center w-14 h-14 bg-purple-600/10 mb-6">
+                  <svg className="h-7 w-7 text-purple-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d={feature.icon} />
+                  </svg>
+                </div>
+                
+                <h3 className="text-xl font-bold text-white mb-3">{feature.name}</h3>
+                <p className="text-gray-400 leading-relaxed">{feature.description}</p>
+              </motion.div>
+            ))}
           </div>
         </div>
       </div>
+
+      {/* Newsletter Section */}
+      <div className="bg-black py-20 border-t border-gray-800">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h2 className="text-3xl font-black text-white sm:text-4xl">JOIN THE CHS WEAR HUB COMMUNITY</h2>
+          <p className="mt-4 text-gray-400">Get early access to new urban clothes drops, exclusive content, and 10% off your first order.</p>
+          
+          <div className="mt-8 flex flex-col sm:flex-row gap-3">
+            <input
+              type="email"
+              placeholder="Enter your email"
+              className="flex-1 px-6 py-4 bg-gray-900 border border-gray-800 text-white placeholder-gray-500 focus:outline-none focus:border-purple-500 transition-colors duration-300"
+            />
+            <button className="px-8 py-4 bg-purple-600 text-white font-bold hover:bg-purple-500 transition-colors duration-300 tracking-wider">
+              SUBSCRIBE
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Footer */}
+      <footer className="bg-gray-950 border-t border-gray-800 py-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <p className="text-gray-400 text-lg font-bold mb-2">CHS WEAR HUB</p>
+          <p className="text-gray-500 text-sm">© 2024 CHS WEAR HUB. All rights reserved. Premium Urban Clothes Brand.</p>
+        </div>
+      </footer>
+
+      <style jsx>{`
+        @keyframes marquee {
+          0% { transform: translateX(0); }
+          100% { transform: translateX(-50%); }
+        }
+        .animate-marquee {
+          animation: marquee 20s linear infinite;
+        }
+      `}</style>
     </div>
   );
 };
