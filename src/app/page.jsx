@@ -13,7 +13,7 @@ const HomePage = () => {
     {
       _id: '1',
       name: 'Oversized Graphic Hoodie',
-      brand: 'CHS WEAR HUB',
+      brand: 'URBAN WEARS',
       price: 3499.00,
       images: ['/number1.png'],
       description: 'Heavyweight cotton hoodie with bold graffiti-inspired graphics and dropped shoulders.'
@@ -21,7 +21,7 @@ const HomePage = () => {
     {
       _id: '2',
       name: 'Cargo Street Pants',
-      brand: 'CHS WEAR HUB',
+      brand: 'URBAN WEARS',
       price: 2899.00,
       images: ['/number2.png'],
       description: 'Relaxed-fit cargos with multiple pockets, adjustable cuffs, and utility strap details.'
@@ -29,7 +29,7 @@ const HomePage = () => {
     {
       _id: '3',
       name: 'Distressed Denim Jacket',
-      brand: 'CHS WEAR HUB',
+      brand: 'URBAN WEARS',
       price: 4599.00,
       images: ['/number3.png'],
       description: 'Vintage-wash denim jacket with heavy distressing, patches, and an oversized silhouette.'
@@ -37,7 +37,7 @@ const HomePage = () => {
     {
       _id: '4',
       name: 'Retro Sneakers',
-      brand: 'CHS WEAR HUB',
+      brand: 'URBAN WEARS',
       price: 5299.00,
       images: ['/number4.png'],
       description: 'Chunky 90s-inspired kicks with mixed materials, reflective hits, and gum soles.'
@@ -45,7 +45,7 @@ const HomePage = () => {
     {
       _id: '5',
       name: 'Logo Heavyweight Tee',
-      brand: 'CHS WEAR HUB',
+      brand: 'URBAN WEARS',
       price: 1799.00,
       images: ['/number1.png'],
       description: 'Boxy-fit cotton tee with puff-print branding and raw edge details for that lived-in feel.'
@@ -53,7 +53,7 @@ const HomePage = () => {
     {
       _id: '6',
       name: 'Reflective Crossbody Bag',
-      brand: 'CHS WEAR HUB',
+      brand: 'URBAN WEARS',
       price: 2199.00,
       images: ['/number2.png'],
       description: 'Tech-wear inspired utility bag with 3M reflective panels and multiple compartments.'
@@ -62,7 +62,7 @@ const HomePage = () => {
 
   return (
     <div className="min-h-screen bg-black pt-24">
-      {/* Hero Section - Urban clothes aesthetic with CHS WEAR HUB */}
+      {/* Hero Section - Urban clothes aesthetic with URBAN WEARS */}
       <div className="relative bg-gray-950 w-full overflow-hidden">
         {/* Animated gradient background */}
         <div className="absolute inset-0 bg-gradient-to-br from-purple-900/40 via-gray-950 to-cyan-900/30" />
@@ -82,7 +82,7 @@ const HomePage = () => {
                 transition={{ delay: 0.1 }}
                 className="inline-block mb-6 px-6 py-2 bg-purple-600/20 border border-purple-500/50 rounded-full"
               >
-                <span className="text-purple-400 text-sm font-bold tracking-widest uppercase">CHS WEAR HUB • New Drop SS24</span>
+                <span className="text-purple-400 text-sm font-bold tracking-widest uppercase">URBAN WEARS • New Drop SS24</span>
               </motion.div>
               
               <motion.h1 
@@ -92,7 +92,7 @@ const HomePage = () => {
                 className="text-4xl tracking-tighter font-black text-white sm:text-5xl md:text-6xl lg:text-7xl"
               >
                 <span className="block bg-gradient-to-r from-purple-400 via-pink-400 to-cyan-400 bg-clip-text text-transparent">
-                  CHS WEAR HUB
+                  URBAN WEARS
                 </span>
                 <span className="block text-white mt-3 text-2xl sm:text-3xl md:text-4xl">URBAN CLOTHES</span>
               </motion.h1>
@@ -134,7 +134,7 @@ const HomePage = () => {
         <div className="absolute inset-0 w-full h-full mix-blend-overlay opacity-40">
           <Image
             src="/HeroPicture.png"
-            alt="CHS WEAR HUB urban clothes collection"
+            alt="URBAN WEARS urban clothes collection"
             fill
             className="object-cover"
             priority
@@ -146,7 +146,7 @@ const HomePage = () => {
       {/* Brand Marquee */}
       <div className="bg-gray-950 border-y border-gray-800 py-4 overflow-hidden">
         <div className="flex animate-marquee whitespace-nowrap">
-          {['CHS WEAR HUB', 'URBAN CLOTHES', 'LIMITED DROPS', 'AUTHENTIC STYLE', 'BREAK THE NORM', 'STREETWEAR'].map((brand, i) => (
+          {['URBAN WEARS', 'URBAN CLOTHES', 'LIMITED DROPS', 'AUTHENTIC STYLE', 'BREAK THE NORM', 'STREETWEAR'].map((brand, i) => (
             <span key={i} className="mx-8 text-2xl font-black text-gray-700 hover:text-purple-400 transition-colors duration-300 cursor-pointer">
               {brand}
             </span>
@@ -162,7 +162,7 @@ const HomePage = () => {
           transition={{ delay: 0.8 }}
         >
           <div className="text-center mb-16">
-            <span className="text-purple-400 text-sm font-semibold tracking-[0.3em] uppercase">CHS WEAR HUB</span>
+            <span className="text-purple-400 text-sm font-semibold tracking-[0.3em] uppercase">URBAN WEARS</span>
             <h2 className="mt-4 text-4xl font-black tracking-tight text-white sm:text-5xl lg:text-6xl">
               LATEST URBAN CLOTHES
             </h2>
@@ -247,7 +247,7 @@ const HomePage = () => {
       <div className="bg-gray-950 py-20 border-t border-gray-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <span className="text-purple-400 text-sm font-semibold tracking-[0.3em] uppercase">CHS WEAR HUB</span>
+            <span className="text-purple-400 text-sm font-semibold tracking-[0.3em] uppercase">URBAN WEARS</span>
             <h2 className="mt-4 text-4xl font-black tracking-tight text-white sm:text-5xl">
               WHY OUR URBAN CLOTHES ARE DIFFERENT
             </h2>
@@ -300,7 +300,7 @@ const HomePage = () => {
       {/* Newsletter Section */}
       <div className="bg-black py-20 border-t border-gray-800">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl font-black text-white sm:text-4xl">JOIN THE CHS WEAR HUB COMMUNITY</h2>
+          <h2 className="text-3xl font-black text-white sm:text-4xl">JOIN THE URBAN WEARS COMMUNITY</h2>
           <p className="mt-4 text-gray-400">Get early access to new urban clothes drops, exclusive content, and 10% off your first order.</p>
           
           <div className="mt-8 flex flex-col sm:flex-row gap-3">
@@ -319,8 +319,8 @@ const HomePage = () => {
       {/* Footer */}
       <footer className="bg-gray-950 border-t border-gray-800 py-8">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <p className="text-gray-400 text-lg font-bold mb-2">CHS WEAR HUB</p>
-          <p className="text-gray-500 text-sm">© 2024 CHS WEAR HUB. All rights reserved. Premium Urban Clothes Brand.</p>
+          <p className="text-gray-400 text-lg font-bold mb-2">URBAN WEARS</p>
+          <p className="text-gray-500 text-sm">© 2024 URBAN WEARS. All rights reserved. Premium Urban Clothes Brand.</p>
         </div>
       </footer>
 
