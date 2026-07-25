@@ -26,6 +26,18 @@ export default function ProductsPage() {
   const controls = useAnimation();
   const searchInputRef = useRef(null);
 
+  // Floating leaves generation
+  const leaves = Array.from({ length: 20 }, (_, i) => ({
+    id: i,
+    x: Math.random() * 100,
+    y: Math.random() * 100,
+    size: 15 + Math.random() * 25,
+    duration: 10 + Math.random() * 20,
+    delay: Math.random() * 10,
+    rotation: Math.random() * 360,
+    type: ['🍃', '🌿', '🍂', '🌱'][Math.floor(Math.random() * 4)]
+  }));
+
   const fetchProducts = async (page = 1, filterParams = {}) => {
     try {
       setLoading(true);
@@ -53,7 +65,6 @@ export default function ProductsPage() {
         setPagination(data.pagination);
         setError(null);
 
-        // Initialize active image index for each product
         const initialIndices = {};
         data.products.forEach((product) => {
           initialIndices[product._id] = 0;
@@ -151,7 +162,6 @@ export default function ProductsPage() {
     alert(`${product.name} added to wishlist`);
   };
 
-  // Animation variants
   const containerVariants = {
     hidden: { opacity: 0 },
     show: {
@@ -180,16 +190,16 @@ export default function ProductsPage() {
     <motion.div
       key={`skeleton-${index}`}
       variants={itemVariants}
-      className="bg-white rounded-2xl overflow-hidden shadow-lg border border-gray-100"
+      className="bg-white/80 backdrop-blur-sm rounded-2xl overflow-hidden shadow-lg border border-emerald-100"
     >
-      <div className="relative h-64 bg-gradient-to-br from-cream-100 to-cream-200 animate-pulse"></div>
+      <div className="relative h-64 bg-gradient-to-br from-emerald-100 to-amber-100 animate-pulse"></div>
       <div className="p-5 space-y-3">
-        <div className="h-5 bg-gray-200 rounded-full w-3/4 animate-pulse"></div>
-        <div className="h-4 bg-gray-200 rounded-full w-1/2 animate-pulse"></div>
-        <div className="h-4 bg-gray-200 rounded-full w-1/3 animate-pulse"></div>
+        <div className="h-5 bg-gray-300 rounded-full w-3/4 animate-pulse"></div>
+        <div className="h-4 bg-gray-300 rounded-full w-1/2 animate-pulse"></div>
+        <div className="h-4 bg-gray-300 rounded-full w-1/3 animate-pulse"></div>
         <div className="flex justify-between mt-4">
-          <div className="h-6 bg-gray-200 rounded-full w-1/4 animate-pulse"></div>
-          <div className="h-6 bg-gray-200 rounded-full w-1/3 animate-pulse"></div>
+          <div className="h-6 bg-gray-300 rounded-full w-1/4 animate-pulse"></div>
+          <div className="h-6 bg-gray-300 rounded-full w-1/3 animate-pulse"></div>
         </div>
       </div>
     </motion.div>
@@ -198,29 +208,62 @@ export default function ProductsPage() {
   return (
     <>
       <Navbar/>
-      <div className="min-h-screen relative overflow-hidden pt-20" style={{ background: 'linear-gradient(135deg, #FFF8F0 0%, #FFF5E6 25%, #FEF9F0 50%, #FFF8EC 75%, #FDF6E8 100%)' }}>
-        {/* Elegant Background Elements */}
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          {/* Subtle cream orbs */}
-          <div className="absolute -top-40 -right-40 w-96 h-96 bg-amber-100 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob"></div>
-          <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-orange-50 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob" style={{ animationDelay: '2s' }}></div>
-          <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-yellow-50 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob" style={{ animationDelay: '4s' }}></div>
-          
-          {/* Elegant pattern overlay */}
-          <div className="absolute inset-0 opacity-5">
-            <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-              <defs>
-                <pattern id="elegant-grid" width="40" height="40" patternUnits="userSpaceOnUse">
-                  <circle cx="20" cy="20" r="1" fill="currentColor" className="text-gray-400"/>
-                </pattern>
-              </defs>
-              <rect width="100%" height="100%" fill="url(#elegant-grid)" />
-            </svg>
-          </div>
+      <div className="min-h-screen relative overflow-hidden pt-20">
+        {/* ========== NATURE BACKGROUND WITH SHADOW OVERLAYS ========== */}
+        <div
+          className="absolute inset-0 bg-cover bg-center bg-fixed"
+          style={{
+            backgroundImage: `url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1920&q=80')`,
+            filter: 'brightness(0.6) saturate(1.1)',
+          }}
+        />
+        {/* Primary shadow overlay */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background: 'radial-gradient(ellipse at center, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.7) 100%)',
+          }}
+        />
+        {/* Secondary vignette shadow */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background: 'radial-gradient(ellipse at center, transparent 30%, rgba(0,0,0,0.5) 100%)',
+          }}
+        />
+        {/* Extra linear gradient for depth */}
+        <div
+          className="absolute inset-0 bg-gradient-to-br from-black/40 via-black/20 to-black/60"
+        />
 
-          {/* Decorative lines */}
-          <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-amber-200 to-transparent opacity-50"></div>
-          <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-amber-200 to-transparent opacity-50"></div>
+        {/* ========== FLOATING NATURE ELEMENTS (LEAVES) ========== */}
+        <div className="absolute inset-0 pointer-events-none overflow-hidden z-0">
+          {leaves.map((leaf) => (
+            <motion.div
+              key={leaf.id}
+              className="absolute text-2xl"
+              style={{
+                left: `${leaf.x}%`,
+                top: `${leaf.y}%`,
+                fontSize: `${leaf.size}px`,
+                opacity: 0.4,
+              }}
+              animate={{
+                y: [0, -30, 0],
+                x: [0, 20, -10, 0],
+                rotate: [0, leaf.rotation, leaf.rotation + 360],
+                opacity: [0.2, 0.6, 0.2],
+              }}
+              transition={{
+                duration: leaf.duration,
+                repeat: Infinity,
+                delay: leaf.delay,
+                ease: "easeInOut"
+              }}
+            >
+              {leaf.type}
+            </motion.div>
+          ))}
         </div>
 
         <div className="container mx-auto px-4 py-12 relative z-10">
@@ -237,16 +280,16 @@ export default function ProductsPage() {
               transition={{ delay: 0.2, duration: 0.5 }}
               className="inline-block mb-4"
             >
-              <span className="text-amber-600 text-sm font-semibold tracking-widest uppercase bg-amber-50 px-4 py-2 rounded-full">
+              <span className="text-emerald-200 text-sm font-semibold tracking-widest uppercase bg-emerald-900/30 backdrop-blur-sm px-4 py-2 rounded-full border border-emerald-400/30">
                 Premium Collection
               </span>
             </motion.div>
             <h1 className="text-4xl md:text-5xl font-bold mb-3">
-              <span className="bg-gradient-to-r from-amber-600 via-orange-600 to-amber-600 bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-emerald-200 via-amber-200 to-emerald-200 bg-clip-text text-transparent drop-shadow-lg">
                 Discover Our Collection
               </span>
             </h1>
-            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+            <p className="text-lg text-gray-200 max-w-2xl mx-auto drop-shadow">
               Explore our premium selection of products designed to elevate your experience.
             </p>
           </motion.div>
@@ -256,18 +299,18 @@ export default function ProductsPage() {
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4 }}
-            className="mb-10 bg-white/80 backdrop-blur-lg rounded-2xl shadow-xl p-6 border border-amber-100"
+            className="mb-10 bg-white/10 backdrop-blur-md rounded-2xl shadow-2xl p-6 border border-white/20 hover:border-emerald-400/30 transition-all duration-300"
           >
             <form onSubmit={handleSearchSubmit} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
+                <label className="block text-sm font-medium text-gray-200 mb-1">
                   Category
                 </label>
                 <select
                   name="category"
                   value={filters.category}
                   onChange={handleFilterChange}
-                  className="w-full px-3 py-2.5 rounded-lg bg-amber-50 border border-amber-200 text-gray-800 focus:ring-2 focus:ring-amber-500 focus:border-amber-500 transition-all"
+                  className="w-full px-3 py-2.5 rounded-lg bg-white/10 backdrop-blur-sm border border-white/20 text-white focus:ring-2 focus:ring-emerald-400 focus:border-emerald-400 transition-all hover:bg-white/20"
                 >
                   <option value="">All Categories</option>
                   <option value="Pants">Pants</option>
@@ -278,28 +321,28 @@ export default function ProductsPage() {
                 </select>
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
+                <label className="block text-sm font-medium text-gray-200 mb-1">
                   Gender
                 </label>
                 <select
                   name="gender"
                   value={filters.gender}
                   onChange={handleFilterChange}
-                  className="w-full px-3 py-2.5 rounded-lg bg-amber-50 border border-amber-200 text-gray-800 focus:ring-2 focus:ring-amber-500 focus:border-amber-500 transition-all"
+                  className="w-full px-3 py-2.5 rounded-lg bg-white/10 backdrop-blur-sm border border-white/20 text-white focus:ring-2 focus:ring-emerald-400 focus:border-emerald-400 transition-all hover:bg-white/20"
                 >
                   <option value="">All Genders</option>
                   <option value="Men">Men</option>
                 </select>
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
+                <label className="block text-sm font-medium text-gray-200 mb-1">
                   Fit
                 </label>
                 <select
                   name="frameType"
                   value={filters.frameType}
                   onChange={handleFilterChange}
-                  className="w-full px-3 py-2.5 rounded-lg bg-amber-50 border border-amber-200 text-gray-800 focus:ring-2 focus:ring-amber-500 focus:border-amber-500 transition-all"
+                  className="w-full px-3 py-2.5 rounded-lg bg-white/10 backdrop-blur-sm border border-white/20 text-white focus:ring-2 focus:ring-emerald-400 focus:border-emerald-400 transition-all hover:bg-white/20"
                 >
                   <option value="">All Fits</option>
                   <option value="Slim Fit">Slim Fit</option>
@@ -313,7 +356,7 @@ export default function ProductsPage() {
                   type="submit"
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
-                  className="w-full px-4 py-2.5 bg-gradient-to-r from-amber-500 to-orange-500 text-white rounded-lg hover:from-amber-600 hover:to-orange-600 transition-all shadow-lg hover:shadow-amber-500/25 font-medium"
+                  className="w-full px-4 py-2.5 bg-gradient-to-r from-emerald-500 to-emerald-700 text-white rounded-lg hover:from-emerald-600 hover:to-emerald-800 transition-all shadow-lg shadow-emerald-500/20 font-medium"
                 >
                   Apply Filters
                 </motion.button>
@@ -324,7 +367,7 @@ export default function ProductsPage() {
                 onClick={handleClearFilters}
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
-                className="mt-4 text-sm text-amber-600 hover:text-amber-700 underline font-medium"
+                className="mt-4 text-sm text-emerald-300 hover:text-emerald-200 underline font-medium"
               >
                 Clear All Filters
               </motion.button>
@@ -335,12 +378,12 @@ export default function ProductsPage() {
             <motion.div
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
-              className="bg-red-50 border border-red-200 text-red-700 px-6 py-4 rounded-2xl max-w-md mx-auto text-center shadow-lg"
+              className="bg-red-500/20 backdrop-blur-sm border border-red-400/30 text-red-100 px-6 py-4 rounded-2xl max-w-md mx-auto text-center shadow-lg"
             >
               <p className="mb-3">{error}</p>
               <button
                 onClick={() => fetchProducts(pagination.currentPage, filters)}
-                className="mt-2 bg-red-600 hover:bg-red-700 text-white font-medium py-2 px-4 rounded-lg text-sm transition-all duration-300 shadow hover:shadow-md"
+                className="mt-2 bg-red-500 hover:bg-red-600 text-white font-medium py-2 px-4 rounded-lg text-sm transition-all duration-300 shadow hover:shadow-red-500/30"
               >
                 Retry
               </button>
@@ -361,11 +404,11 @@ export default function ProductsPage() {
                     animate={{ opacity: 1 }}
                     className="col-span-full text-center py-12"
                   >
-                    <div className="text-6xl mb-4">🔍</div>
-                    <p className="text-gray-500 text-lg">No products found matching your criteria.</p>
+                    <div className="text-6xl mb-4">🌿</div>
+                    <p className="text-gray-200 text-lg">No products found matching your criteria.</p>
                     <button
                       onClick={handleClearFilters}
-                      className="mt-4 text-amber-600 hover:text-amber-700 underline font-medium"
+                      className="mt-4 text-emerald-300 hover:text-emerald-200 underline font-medium"
                     >
                       Clear filters and try again
                     </button>
@@ -378,10 +421,10 @@ export default function ProductsPage() {
                       whileHover={{ y: -8, scale: 1.02 }}
                       whileTap={{ scale: 0.98 }}
                       transition={{ type: 'spring', stiffness: 300 }}
-                      className="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 border border-amber-50 group"
+                      className="bg-white/80 backdrop-blur-md rounded-2xl overflow-hidden shadow-2xl hover:shadow-emerald-500/20 transition-all duration-300 border border-white/20 group"
                     >
                       <Link href={`products/${product._id}`} className="block">
-                        <div className="relative h-64 overflow-hidden bg-gradient-to-br from-amber-50 to-orange-50">
+                        <div className="relative h-64 overflow-hidden bg-gradient-to-br from-emerald-100 to-amber-100">
                           {product.images && product.images.length > 0 ? (
                             <>
                               <Image
@@ -396,12 +439,12 @@ export default function ProductsPage() {
                                 }}
                               />
                               {/* Quick actions overlay */}
-                              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-4">
+                              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-4">
                                 <motion.button
                                   whileHover={{ scale: 1.1 }}
                                   whileTap={{ scale: 0.9 }}
                                   onClick={(e) => handleAddToCart(e, product)}
-                                  className="bg-white text-gray-800 p-3 rounded-full shadow-lg transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300 hover:bg-amber-50"
+                                  className="bg-emerald-500 text-white p-3 rounded-full shadow-lg transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300 hover:bg-emerald-600"
                                   aria-label="Buy Now"
                                 >
                                   <FiShoppingCart className="w-5 h-5" />
@@ -410,7 +453,7 @@ export default function ProductsPage() {
                                   whileHover={{ scale: 1.1 }}
                                   whileTap={{ scale: 0.9 }}
                                   onClick={(e) => handleAddToWishlist(e, product)}
-                                  className="bg-white text-gray-800 p-3 rounded-full shadow-lg transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300 delay-75 hover:bg-amber-50"
+                                  className="bg-emerald-500 text-white p-3 rounded-full shadow-lg transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300 delay-75 hover:bg-emerald-600"
                                   aria-label="Add to wishlist"
                                 >
                                   <FiHeart className="w-5 h-5" />
@@ -431,7 +474,7 @@ export default function ProductsPage() {
                                         }));
                                       }}
                                       className={`w-2 h-2 rounded-full transition-all ${
-                                        (activeImageIndex[product._id] || 0) === idx ? 'bg-amber-500 w-3' : 'bg-white/70'
+                                        (activeImageIndex[product._id] || 0) === idx ? 'bg-emerald-400 w-3' : 'bg-white/50'
                                       }`}
                                       aria-label={`View image ${idx + 1}`}
                                     />
@@ -440,7 +483,7 @@ export default function ProductsPage() {
                               )}
                             </>
                           ) : (
-                            <div className="w-full h-full bg-gradient-to-br from-amber-50 to-orange-50 flex items-center justify-center">
+                            <div className="w-full h-full bg-gradient-to-br from-emerald-100 to-amber-100 flex items-center justify-center">
                               <span className="text-gray-400">No Image Available</span>
                             </div>
                           )}
@@ -449,14 +492,14 @@ export default function ProductsPage() {
                             <>
                               <button
                                 onClick={(e) => handlePrevImage(e, product._id)}
-                                className="absolute left-2 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white text-gray-800 p-2 rounded-full shadow-md opacity-0 group-hover:opacity-100 transition-opacity duration-200"
+                                className="absolute left-2 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-black/70 text-white p-2 rounded-full shadow-md opacity-0 group-hover:opacity-100 transition-opacity duration-200 border border-white/20"
                                 aria-label="Previous image"
                               >
                                 <FiChevronLeft className="w-4 h-4" />
                               </button>
                               <button
                                 onClick={(e) => handleNextImage(e, product._id)}
-                                className="absolute right-2 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white text-gray-800 p-2 rounded-full shadow-md opacity-0 group-hover:opacity-100 transition-opacity duration-200"
+                                className="absolute right-2 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-black/70 text-white p-2 rounded-full shadow-md opacity-0 group-hover:opacity-100 transition-opacity duration-200 border border-white/20"
                                 aria-label="Next image"
                               >
                                 <FiChevronRight className="w-4 h-4" />
@@ -466,21 +509,21 @@ export default function ProductsPage() {
                         </div>
                         <div className="p-5">
                           <div className="flex justify-between items-start mb-2">
-                            <h2 className="text-lg font-semibold text-gray-900 line-clamp-2 flex-1">
+                            <h2 className="text-lg font-semibold text-gray-800 line-clamp-2 flex-1">
                               {product.name || 'Untitled Product'}
                             </h2>
-                            <span className="text-lg font-bold text-amber-600 whitespace-nowrap ml-2">
+                            <span className="text-lg font-bold text-emerald-600 whitespace-nowrap ml-2">
                               ₹{(product.price || 0).toFixed(2)}
                             </span>
                           </div>
                           <div className="flex flex-wrap gap-1.5 mb-3">
                             {product.category && (
-                              <span className="text-xs px-2.5 py-1 bg-amber-50 text-amber-700 rounded-full capitalize border border-amber-200">
+                              <span className="text-xs px-2.5 py-1 bg-emerald-100 text-emerald-700 rounded-full capitalize border border-emerald-200">
                                 {product.category}
                               </span>
                             )}
                             {product.brand && (
-                              <span className="text-xs px-2.5 py-1 bg-orange-50 text-orange-700 rounded-full border border-orange-200">
+                              <span className="text-xs px-2.5 py-1 bg-amber-100 text-amber-700 rounded-full border border-amber-200">
                                 {product.brand}
                               </span>
                             )}
@@ -494,7 +537,7 @@ export default function ProductsPage() {
                                 />
                               ))}
                             </div>
-                            <span className="text-sm text-gray-500">
+                            <span className="text-sm text-gray-600">
                               ({product.numReviews || 0} {product.numReviews === 1 ? 'review' : 'reviews'})
                             </span>
                           </div>
@@ -511,9 +554,9 @@ export default function ProductsPage() {
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   transition={{ delay: 0.3 }}
-                  className="flex flex-col sm:flex-row justify-between items-center gap-4 mt-16 bg-white/80 backdrop-blur-lg rounded-2xl p-6 shadow-lg border border-amber-100"
+                  className="flex flex-col sm:flex-row justify-between items-center gap-4 mt-16 bg-white/10 backdrop-blur-md rounded-2xl p-6 shadow-2xl border border-white/20"
                 >
-                  <div className="text-sm text-gray-600">
+                  <div className="text-sm text-gray-200">
                     Showing {((pagination.currentPage - 1) * pagination.limit) + 1}-
                     {Math.min(pagination.currentPage * pagination.limit, pagination.totalProducts)} of{' '}
                     {pagination.totalProducts} products
@@ -524,8 +567,8 @@ export default function ProductsPage() {
                       disabled={pagination.currentPage === 1 || loading}
                       className={`flex items-center gap-1 px-4 py-2 rounded-lg transition-all ${
                         pagination.currentPage === 1 || loading
-                          ? 'bg-gray-100 text-gray-400 cursor-not-allowed'
-                          : 'bg-amber-50 hover:bg-amber-100 text-gray-700 hover:shadow-md border border-amber-200'
+                          ? 'bg-white/5 text-gray-500 cursor-not-allowed'
+                          : 'bg-white/10 hover:bg-white/20 text-gray-200 hover:shadow-md border border-white/20'
                       }`}
                     >
                       <FiChevronLeft className="w-4 h-4" />
@@ -551,8 +594,8 @@ export default function ProductsPage() {
                             disabled={loading}
                             className={`w-10 h-10 rounded-lg transition-all flex items-center justify-center ${
                               pagination.currentPage === pageNum
-                                ? 'bg-gradient-to-r from-amber-500 to-orange-500 text-white shadow-lg shadow-amber-500/25'
-                                : 'bg-amber-50 hover:bg-amber-100 text-gray-700 border border-amber-200'
+                                ? 'bg-gradient-to-r from-emerald-500 to-emerald-700 text-white shadow-lg shadow-emerald-500/20'
+                                : 'bg-white/10 hover:bg-white/20 text-gray-200 border border-white/20'
                             }`}
                           >
                             {pageNum}
@@ -565,7 +608,7 @@ export default function ProductsPage() {
                           <button
                             onClick={() => handlePageChange(pagination.totalPages)}
                             disabled={loading}
-                            className="w-10 h-10 rounded-lg bg-amber-50 hover:bg-amber-100 text-gray-700 border border-amber-200"
+                            className="w-10 h-10 rounded-lg bg-white/10 hover:bg-white/20 text-gray-200 border border-white/20"
                           >
                             {pagination.totalPages}
                           </button>
@@ -577,8 +620,8 @@ export default function ProductsPage() {
                       disabled={pagination.currentPage === pagination.totalPages || loading}
                       className={`flex items-center gap-1 px-4 py-2 rounded-lg transition-all ${
                         pagination.currentPage === pagination.totalPages || loading
-                          ? 'bg-gray-100 text-gray-400 cursor-not-allowed'
-                          : 'bg-amber-50 hover:bg-amber-100 text-gray-700 hover:shadow-md border border-amber-200'
+                          ? 'bg-white/5 text-gray-500 cursor-not-allowed'
+                          : 'bg-white/10 hover:bg-white/20 text-gray-200 hover:shadow-md border border-white/20'
                       }`}
                     >
                       <span className="hidden sm:inline">Next</span>
