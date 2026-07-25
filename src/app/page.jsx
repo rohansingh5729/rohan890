@@ -82,32 +82,37 @@ const HomePage = () => {
   return (
     <>
     <Navbar />
-    <div ref={containerRef} className="min-h-screen relative overflow-hidden" style={{ 
-      background: 'linear-gradient(135deg, #0a0e27 0%, #1a1f4e 25%, #0f1429 50%, #1a1f4e 75%, #0a0e27 100%)',
-      perspective: '1000px'
+    <div ref={containerRef} className="min-h-screen relative overflow-hidden bg-black" style={{ 
+      perspective: '1000px',
+      fontFamily: "'Montserrat', 'Poppins', sans-serif"
     }}>
+      {/* Google Fonts Import */}
+      <style jsx global>{`
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800;900&display=swap');
+      `}</style>
+
       {/* 3D Animated Background Elements */}
       <div className="fixed inset-0 pointer-events-none" style={{ transformStyle: 'preserve-3d' }}>
         {/* Floating 3D Grid */}
-        <div className="absolute inset-0 opacity-20" style={{
+        <div className="absolute inset-0 opacity-10" style={{
           transform: `rotateX(60deg) translateY(${mousePosition.y * 0.5}px) translateX(${mousePosition.x * 0.5}px)`,
           transition: 'transform 0.3s ease-out'
         }}>
           <div className="w-full h-full" style={{
             backgroundImage: `
-              linear-gradient(rgba(239, 68, 68, 0.1) 1px, transparent 1px),
-              linear-gradient(90deg, rgba(239, 68, 68, 0.1) 1px, transparent 1px)
+              linear-gradient(rgba(239, 68, 68, 0.15) 1px, transparent 1px),
+              linear-gradient(90deg, rgba(239, 68, 68, 0.15) 1px, transparent 1px)
             `,
             backgroundSize: '60px 60px',
             animation: 'gridMove 20s linear infinite'
           }} />
         </div>
 
-        {/* Animated 3D Orbs - Red & Navy */}
+        {/* Animated 3D Orbs - Red & Blue on Black */}
         <motion.div
           className="absolute -top-40 -left-40 w-96 h-96 rounded-full"
           style={{
-            background: 'radial-gradient(circle, rgba(239, 68, 68, 0.3), rgba(220, 38, 38, 0.1), transparent)',
+            background: 'radial-gradient(circle, rgba(239, 68, 68, 0.2), rgba(220, 38, 38, 0.05), transparent)',
             filter: 'blur(60px)',
             transform: `translate3d(${mousePosition.x * 2}px, ${mousePosition.y * 2}px, -100px)`,
             transition: 'transform 0.5s ease-out'
@@ -126,7 +131,7 @@ const HomePage = () => {
         <motion.div
           className="absolute -bottom-40 -right-40 w-96 h-96 rounded-full"
           style={{
-            background: 'radial-gradient(circle, rgba(59, 130, 246, 0.3), rgba(37, 99, 235, 0.1), transparent)',
+            background: 'radial-gradient(circle, rgba(59, 130, 246, 0.2), rgba(37, 99, 235, 0.05), transparent)',
             filter: 'blur(60px)',
             transform: `translate3d(${-mousePosition.x * 2}px, ${-mousePosition.y * 2}px, -100px)`,
             transition: 'transform 0.5s ease-out'
@@ -145,7 +150,7 @@ const HomePage = () => {
         <motion.div
           className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full"
           style={{
-            background: 'radial-gradient(circle, rgba(239, 68, 68, 0.2), rgba(59, 130, 246, 0.1), transparent)',
+            background: 'radial-gradient(circle, rgba(239, 68, 68, 0.1), rgba(59, 130, 246, 0.05), transparent)',
             filter: 'blur(80px)',
             transform: `translate3d(${mousePosition.x}px, ${mousePosition.y}px, -150px)`,
             transition: 'transform 0.7s ease-out'
@@ -189,9 +194,9 @@ const HomePage = () => {
 
         {/* 3D Rotating Rings */}
         <motion.div
-          className="absolute top-1/4 right-1/4 w-64 h-64 rounded-full border-2 opacity-20"
+          className="absolute top-1/4 right-1/4 w-64 h-64 rounded-full border-2 opacity-10"
           style={{
-            borderColor: 'rgba(239, 68, 68, 0.4)',
+            borderColor: 'rgba(239, 68, 68, 0.3)',
             transform: `rotateX(${60 + mousePosition.y * 0.2}deg) rotateY(${mousePosition.x * 0.2}deg)`,
             transition: 'transform 0.5s ease-out'
           }}
@@ -206,9 +211,9 @@ const HomePage = () => {
         />
         
         <motion.div
-          className="absolute bottom-1/4 left-1/4 w-48 h-48 rounded-full border-2 opacity-15"
+          className="absolute bottom-1/4 left-1/4 w-48 h-48 rounded-full border-2 opacity-10"
           style={{
-            borderColor: 'rgba(59, 130, 246, 0.4)',
+            borderColor: 'rgba(59, 130, 246, 0.3)',
             transform: `rotateX(${45 - mousePosition.y * 0.2}deg) rotateY(${-mousePosition.x * 0.2}deg)`,
             transition: 'transform 0.5s ease-out'
           }}
@@ -223,20 +228,20 @@ const HomePage = () => {
         />
       </div>
 
-      {/* Hero Section */}
+      {/* Hero Section with Bold Typography */}
       <motion.div 
         style={{ scale: heroScale, opacity: heroOpacity }}
         className="relative w-full overflow-hidden pt-20" 
       >
         {/* Animated gradient background */}
-        <div className="absolute inset-0 bg-gradient-to-br from-red-900/20 via-navy-900 to-blue-900/20" />
+        <div className="absolute inset-0 bg-gradient-to-b from-red-900/10 via-transparent to-blue-900/10" />
         
         {/* Animated lines pattern */}
         <div className="absolute inset-0 opacity-5">
           <div className="absolute inset-0 bg-[linear-gradient(45deg,transparent_25%,rgba(239,68,68,0.3)_50%,transparent_75%)] bg-[length:20px_20px] animate-pulse" />
         </div>
 
-        {/* Text content */}
+        {/* Text content with Bold Streetwear Typography */}
         <div className="relative z-10 w-full py-20 sm:py-28 lg:py-36">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center">
@@ -244,9 +249,9 @@ const HomePage = () => {
                 initial={{ opacity: 0, scale: 0.9, rotateX: -90 }}
                 animate={{ opacity: 1, scale: 1, rotateX: 0 }}
                 transition={{ delay: 0.1, duration: 0.8, type: "spring" }}
-                className="inline-block mb-6 px-6 py-2 bg-red-600/20 border border-red-500/50 rounded-full backdrop-blur-sm"
+                className="inline-block mb-6 px-6 py-2 bg-red-600/10 border border-red-500/30 rounded-full backdrop-blur-sm"
               >
-                <span className="text-red-400 text-sm font-bold tracking-widest uppercase">URBAN WEAR • New Collection 2024</span>
+                <span className="text-red-400 text-sm font-bold tracking-widest uppercase" style={{ fontFamily: "'Montserrat', sans-serif" }}>URBAN WEAR • New Collection 2024</span>
               </motion.div>
               
               <motion.h1 
@@ -256,12 +261,16 @@ const HomePage = () => {
                 className="text-4xl tracking-tighter font-black text-white sm:text-5xl md:text-6xl lg:text-7xl"
                 style={{
                   textShadow: '0 10px 30px rgba(239, 68, 68, 0.3)',
+                  fontFamily: "'Montserrat', 'Poppins', sans-serif",
+                  fontWeight: 900
                 }}
               >
                 <span className="block bg-gradient-to-r from-red-400 via-red-500 to-blue-400 bg-clip-text text-transparent">
                   URBAN WEAR
                 </span>
-                <span className="block text-white mt-3 text-2xl sm:text-3xl md:text-4xl">STYLISH MEN'S CLOTHING</span>
+                <span className="block text-white mt-3 text-2xl sm:text-3xl md:text-4xl" style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 700 }}>
+                  STYLISH MEN'S CLOTHING
+                </span>
               </motion.h1>
               
               <motion.p 
@@ -269,6 +278,7 @@ const HomePage = () => {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.4, duration: 0.6 }}
                 className="mt-6 max-w-lg mx-auto text-lg text-gray-300 sm:text-xl md:mt-8 md:max-w-2xl"
+                style={{ fontFamily: "'Montserrat', sans-serif", fontWeight: 400 }}
               >
                 Premium menswear that defines your style. From classic tailoring to street fashion, discover pieces that make a statement.
               </motion.p>
@@ -284,6 +294,7 @@ const HomePage = () => {
                   whileTap={{ scale: 0.95 }}
                   onClick={() => router.push('/pages/products-page')}
                   className="group relative px-8 py-4 bg-gradient-to-r from-red-600 to-red-500 text-white font-bold text-lg rounded-lg overflow-hidden transition-all duration-300 shadow-lg"
+                  style={{ fontFamily: "'Montserrat', sans-serif", fontWeight: 700, letterSpacing: '0.05em' }}
                 >
                   <span className="relative z-10">SHOP NEW ARRIVALS</span>
                 </motion.button>
@@ -292,6 +303,7 @@ const HomePage = () => {
                   whileTap={{ scale: 0.95 }}
                   onClick={() => router.push('/pages/products-page')}
                   className="px-8 py-4 border-2 border-blue-400/30 text-white font-bold text-lg rounded-lg hover:border-blue-400 hover:text-blue-400 transition-all duration-300 backdrop-blur-sm"
+                  style={{ fontFamily: "'Montserrat', sans-serif", fontWeight: 700, letterSpacing: '0.05em' }}
                 >
                   EXPLORE COLLECTION
                 </motion.button>
@@ -319,13 +331,13 @@ const HomePage = () => {
         </motion.div>
       </motion.div>
 
-      {/* Brand Marquee */}
+      {/* Brand Marquee with Bold Fonts */}
       <div className="relative bg-white/5 backdrop-blur-sm border-y border-white/10 py-4 overflow-hidden">
         <div className="flex animate-marquee whitespace-nowrap">
           {[...Array(2)].map((_, setIndex) => (
             <div key={setIndex} className="flex">
               {['URBAN WEAR', 'PREMIUM MENSWEAR', 'STREET STYLE', 'MODERN TAILORING', 'LUXURY BASICS', 'CONTEMPORARY FASHION'].map((brand, i) => (
-                <span key={`${setIndex}-${i}`} className="mx-8 text-2xl font-black text-white/20 hover:text-red-400 transition-colors duration-300 cursor-pointer">
+                <span key={`${setIndex}-${i}`} className="mx-8 text-2xl font-black text-white/20 hover:text-red-400 transition-colors duration-300 cursor-pointer" style={{ fontFamily: "'Montserrat', sans-serif", fontWeight: 900 }}>
                   {brand}
                 </span>
               ))}
@@ -334,11 +346,69 @@ const HomePage = () => {
         </div>
       </div>
 
-      {/* Featured Products - Men's Clothing Grid with 3D Cards */}
+      {/* Featured Products - Men's Clothing Grid with 3D Cards & Soft Floating Gradients */}
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-        {/* Background glow effect */}
-        <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-gradient-to-r from-red-500/10 to-blue-500/10 rounded-full blur-3xl" />
+        {/* Background glow effect - Soft floating gradients behind product images */}
+        <div className="absolute inset-0 pointer-events-none overflow-hidden">
+          {/* Main central gradient */}
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-gradient-to-r from-red-500/5 to-blue-500/5 rounded-full blur-3xl" />
+          
+          {/* Floating abstract shapes behind products */}
+          <motion.div
+            animate={{
+              y: [0, -20, 0],
+              x: [0, 10, 0],
+              scale: [1, 1.05, 1],
+            }}
+            transition={{
+              duration: 8,
+              repeat: Infinity,
+              ease: "easeInOut"
+            }}
+            className="absolute top-20 left-10 w-64 h-64 bg-gradient-to-br from-red-500/10 to-transparent rounded-full blur-2xl"
+          />
+          <motion.div
+            animate={{
+              y: [0, 15, 0],
+              x: [0, -15, 0],
+              scale: [1, 0.95, 1],
+            }}
+            transition={{
+              duration: 6,
+              repeat: Infinity,
+              ease: "easeInOut",
+              delay: 1
+            }}
+            className="absolute bottom-20 right-10 w-72 h-72 bg-gradient-to-tl from-blue-500/10 to-transparent rounded-full blur-2xl"
+          />
+          <motion.div
+            animate={{
+              y: [0, -30, 0],
+              x: [0, -10, 0],
+              scale: [1, 1.1, 1],
+            }}
+            transition={{
+              duration: 7,
+              repeat: Infinity,
+              ease: "easeInOut",
+              delay: 2
+            }}
+            className="absolute top-1/2 right-1/4 w-48 h-48 bg-gradient-to-r from-red-400/8 to-blue-400/8 rounded-full blur-2xl"
+          />
+          <motion.div
+            animate={{
+              y: [0, 25, 0],
+              x: [0, 20, 0],
+              scale: [1, 0.9, 1],
+            }}
+            transition={{
+              duration: 9,
+              repeat: Infinity,
+              ease: "easeInOut",
+              delay: 3
+            }}
+            className="absolute bottom-1/3 left-1/3 w-56 h-56 bg-gradient-to-bl from-blue-500/8 to-red-500/8 rounded-full blur-2xl"
+          />
         </div>
 
         <motion.div
@@ -354,14 +424,14 @@ const HomePage = () => {
               transition={{ delay: 0.3, duration: 0.8, type: "spring" }}
               className="inline-block mb-4"
             >
-              <span className="text-red-400 text-sm font-semibold tracking-[0.3em] uppercase bg-red-500/10 backdrop-blur-sm px-4 py-2 rounded-full border border-red-500/30">
+              <span className="text-red-400 text-sm font-semibold tracking-[0.3em] uppercase bg-red-500/10 backdrop-blur-sm px-4 py-2 rounded-full border border-red-500/30" style={{ fontFamily: "'Montserrat', sans-serif" }}>
                 URBAN WEAR
               </span>
             </motion.div>
-            <h2 className="mt-4 text-4xl font-black tracking-tight text-white sm:text-5xl lg:text-6xl">
+            <h2 className="mt-4 text-4xl font-black tracking-tight text-white sm:text-5xl lg:text-6xl" style={{ fontFamily: "'Montserrat', sans-serif", fontWeight: 900 }}>
               LATEST COLLECTION
             </h2>
-            <p className="mt-6 max-w-2xl text-lg text-gray-400 mx-auto">
+            <p className="mt-6 max-w-2xl text-lg text-gray-400 mx-auto" style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 400 }}>
               Curated menswear that completes your wardrobe. Bold designs, premium fabrics, impeccable fits.
             </p>
           </div>
@@ -377,52 +447,68 @@ const HomePage = () => {
                   y: -10,
                   rotateX: 5,
                   rotateY: 5,
-                  boxShadow: "0 30px 60px rgba(239, 68, 68, 0.2)"
+                  boxShadow: "0 30px 60px rgba(239, 68, 68, 0.3)"
                 }}
                 style={{
                   transformStyle: 'preserve-3d',
                   transform: `perspective(1000px) rotateX(${mousePosition.y * 0.05}deg) rotateY(${mousePosition.x * 0.05}deg)`,
                   transition: 'transform 0.3s ease-out'
                 }}
-                className="group relative bg-white/10 backdrop-blur-md rounded-2xl overflow-hidden shadow-xl transition-all duration-500 cursor-pointer border border-white/10"
+                className="group relative bg-white/5 backdrop-blur-md rounded-2xl overflow-hidden shadow-xl transition-all duration-500 cursor-pointer border border-white/10 hover:border-red-500/20"
                 onClick={() => router.push(`/pages/products-page`)}
               >
                 <div className="aspect-[3/4] w-full relative overflow-hidden">
+                  {/* Floating gradient behind product image */}
+                  <motion.div
+                    animate={{
+                      scale: [1, 1.15, 1],
+                      rotate: [0, 5, -5, 0],
+                      opacity: [0.2, 0.4, 0.2],
+                    }}
+                    transition={{
+                      duration: 6,
+                      repeat: Infinity,
+                      ease: "easeInOut",
+                      delay: index * 0.5
+                    }}
+                    className="absolute -inset-4 bg-gradient-to-br from-red-500/20 via-blue-500/10 to-transparent rounded-full blur-xl"
+                  />
+                  
                   <Image
                     src={product.images[0]}
                     alt={product.name}
                     fill
-                    className="object-cover group-hover:scale-110 transition-transform duration-700"
+                    className="object-cover relative z-10 group-hover:scale-110 transition-transform duration-700"
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   />
                   
                   {/* Hover overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-6">
-                    <p className="text-white text-sm font-medium translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                  <div className="absolute inset-0 z-20 bg-gradient-to-t from-black/95 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-6">
+                    <p className="text-white text-sm font-medium translate-y-4 group-hover:translate-y-0 transition-transform duration-500" style={{ fontFamily: "'Poppins', sans-serif" }}>
                       {product.description}
                     </p>
                   </div>
 
                   {/* Badge with 3D effect */}
-                  <div className="absolute top-4 left-4">
+                  <div className="absolute top-4 left-4 z-20">
                     <motion.div
                       whileHover={{ scale: 1.1, rotateZ: 5 }}
                       className="bg-gradient-to-r from-red-600 to-red-500 px-3 py-1 rounded-full shadow-lg"
                       style={{ transform: 'translateZ(20px)' }}
                     >
-                      <span className="text-white text-xs font-bold tracking-wider">NEW</span>
+                      <span className="text-white text-xs font-bold tracking-wider" style={{ fontFamily: "'Montserrat', sans-serif" }}>NEW</span>
                     </motion.div>
                   </div>
                   
                   {/* Quick Actions */}
-                  <div className="absolute top-4 right-4 space-y-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                  <div className="absolute top-4 right-4 z-20 space-y-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                     <motion.button 
                       whileHover={{ scale: 1.2, rotate: 15 }}
                       whileTap={{ scale: 0.9 }}
                       onClick={(e) => {
                         e.stopPropagation();
                       }}
-                      className="w-10 h-10 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center shadow-lg hover:bg-white/30 transition-colors border border-white/30"
+                      className="w-10 h-10 bg-white/10 backdrop-blur-md rounded-full flex items-center justify-center shadow-lg hover:bg-white/20 transition-colors border border-white/20"
                     >
                       <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
@@ -431,17 +517,17 @@ const HomePage = () => {
                   </div>
                 </div>
                 
-                <div className="p-6" style={{ transform: 'translateZ(10px)' }}>
+                <div className="p-6 relative z-10 bg-black/50 backdrop-blur-sm" style={{ transform: 'translateZ(10px)' }}>
                   <div className="flex justify-between items-start mb-2">
                     <div>
-                      <h3 className="text-lg font-bold text-white mb-1 group-hover:text-red-400 transition-colors duration-300">
+                      <h3 className="text-lg font-bold text-white mb-1 group-hover:text-red-400 transition-colors duration-300" style={{ fontFamily: "'Montserrat', sans-serif", fontWeight: 700 }}>
                         {product.name}
                       </h3>
-                      <p className="text-sm text-gray-400 font-medium tracking-wider">{product.brand}</p>
+                      <p className="text-sm text-gray-400 font-medium tracking-wider" style={{ fontFamily: "'Poppins', sans-serif" }}>{product.brand}</p>
                     </div>
                   </div>
                   <div className="flex justify-between items-center mt-4">
-                    <p className="text-xl font-black text-white">₹{product.price.toLocaleString()}</p>
+                    <p className="text-xl font-black text-white" style={{ fontFamily: "'Montserrat', sans-serif" }}>₹{product.price.toLocaleString()}</p>
                     <motion.button 
                       whileHover={{ scale: 1.1, rotate: 15 }}
                       whileTap={{ scale: 0.9 }}
@@ -466,7 +552,8 @@ const HomePage = () => {
               whileHover={{ scale: 1.05, boxShadow: "0 20px 40px rgba(239, 68, 68, 0.3)" }}
               whileTap={{ scale: 0.95 }}
               onClick={() => router.push('/pages/products-page')}
-              className="group relative inline-flex items-center px-10 py-5 bg-white/10 backdrop-blur-md border-2 border-red-500/50 text-red-400 font-bold text-lg tracking-wider hover:text-white transition-colors duration-300 overflow-hidden rounded-lg"
+              className="group relative inline-flex items-center px-10 py-5 bg-white/5 backdrop-blur-md border-2 border-red-500/30 text-red-400 font-bold text-lg tracking-wider hover:text-white transition-colors duration-300 overflow-hidden rounded-lg"
+              style={{ fontFamily: "'Montserrat', sans-serif", fontWeight: 700 }}
             >
               <span className="relative z-10">VIEW ALL PRODUCTS</span>
               <div className="absolute inset-0 bg-gradient-to-r from-red-600 to-blue-600 translate-x-full group-hover:translate-x-0 transition-transform duration-300" />
@@ -478,17 +565,17 @@ const HomePage = () => {
         </motion.div>
       </div>
 
-      {/* Features Section with 3D Cards */}
-      <div className="relative py-20">
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-red-900/10 to-blue-900/10" />
+      {/* Features Section with 3D Cards & Bold Typography */}
+      <div className="relative py-20 border-t border-white/5">
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-red-900/5 to-blue-900/5" />
         
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="text-center mb-16">
-            <span className="text-red-400 text-sm font-semibold tracking-[0.3em] uppercase bg-red-500/10 backdrop-blur-sm px-4 py-2 rounded-full border border-red-500/30">URBAN WEAR</span>
-            <h2 className="mt-4 text-4xl font-black tracking-tight text-white sm:text-5xl">
+            <span className="text-red-400 text-sm font-semibold tracking-[0.3em] uppercase bg-red-500/10 backdrop-blur-sm px-4 py-2 rounded-full border border-red-500/30" style={{ fontFamily: "'Montserrat', sans-serif" }}>URBAN WEAR</span>
+            <h2 className="mt-4 text-4xl font-black tracking-tight text-white sm:text-5xl" style={{ fontFamily: "'Montserrat', sans-serif", fontWeight: 900 }}>
               WHY CHOOSE URBAN WEAR
             </h2>
-            <p className="mt-6 max-w-2xl text-lg text-gray-400 mx-auto">
+            <p className="mt-6 max-w-2xl text-lg text-gray-400 mx-auto" style={{ fontFamily: "'Poppins', sans-serif" }}>
               We don't just make clothes. We craft confidence. Premium menswear for the modern gentleman.
             </p>
           </div>
@@ -519,14 +606,14 @@ const HomePage = () => {
                 whileHover={{ 
                   y: -10,
                   rotateX: 5,
-                  boxShadow: "0 30px 60px rgba(239, 68, 68, 0.15)"
+                  boxShadow: "0 30px 60px rgba(239, 68, 68, 0.2)"
                 }}
                 style={{
                   transformStyle: 'preserve-3d',
                   transform: `perspective(1000px) rotateX(${mousePosition.y * 0.03}deg) rotateY(${mousePosition.x * 0.03}deg)`,
                   transition: 'transform 0.3s ease-out'
                 }}
-                className="group relative bg-white/10 backdrop-blur-md p-8 rounded-2xl border border-white/10 hover:border-red-500/30 transition-all duration-500 shadow-xl"
+                className="group relative bg-white/5 backdrop-blur-md p-8 rounded-2xl border border-white/10 hover:border-red-500/30 transition-all duration-500 shadow-xl"
               >
                 <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-red-600 to-blue-600 rounded-t-2xl transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500" />
                 
@@ -537,8 +624,8 @@ const HomePage = () => {
                   </svg>
                 </div>
                 
-                <h3 className="text-xl font-bold text-white mb-3" style={{ transform: 'translateZ(15px)' }}>{feature.name}</h3>
-                <p className="text-gray-400 leading-relaxed">{feature.description}</p>
+                <h3 className="text-xl font-bold text-white mb-3" style={{ transform: 'translateZ(15px)', fontFamily: "'Montserrat', sans-serif", fontWeight: 700 }}>{feature.name}</h3>
+                <p className="text-gray-400 leading-relaxed" style={{ fontFamily: "'Poppins', sans-serif" }}>{feature.description}</p>
               </motion.div>
             ))}
           </div>
@@ -546,17 +633,18 @@ const HomePage = () => {
       </div>
 
       {/* Newsletter Section */}
-      <div className="relative py-20 border-t border-white/10">
+      <div className="relative py-20 border-t border-white/5">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
           <motion.h2 
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
             className="text-3xl font-black text-white sm:text-4xl"
+            style={{ fontFamily: "'Montserrat', sans-serif", fontWeight: 900 }}
           >
             JOIN THE URBAN WEAR COMMUNITY
           </motion.h2>
-          <p className="mt-4 text-gray-400">Get early access to new collections, exclusive offers, and 10% off your first order.</p>
+          <p className="mt-4 text-gray-400" style={{ fontFamily: "'Poppins', sans-serif" }}>Get early access to new collections, exclusive offers, and 10% off your first order.</p>
           
           <motion.div 
             initial={{ opacity: 0, scale: 0.9 }}
@@ -568,11 +656,13 @@ const HomePage = () => {
               type="email"
               placeholder="Enter your email"
               className="flex-1 px-6 py-4 bg-white/5 border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-red-500 transition-colors duration-300 rounded-lg backdrop-blur-sm"
+              style={{ fontFamily: "'Poppins', sans-serif" }}
             />
             <motion.button 
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               className="px-8 py-4 bg-gradient-to-r from-red-600 to-blue-600 text-white font-bold hover:from-red-700 hover:to-blue-700 transition-colors duration-300 tracking-wider rounded-lg shadow-lg"
+              style={{ fontFamily: "'Montserrat', sans-serif", fontWeight: 700, letterSpacing: '0.1em' }}
             >
               SUBSCRIBE
             </motion.button>
@@ -581,10 +671,10 @@ const HomePage = () => {
       </div>
 
       {/* Footer */}
-      <footer className="relative bg-black/50 backdrop-blur-md border-t border-white/10 py-8">
+      <footer className="relative bg-white/5 backdrop-blur-md border-t border-white/10 py-8">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <p className="text-red-400 text-lg font-bold mb-2">URBAN WEAR</p>
-          <p className="text-gray-500 text-sm">© 2024 URBAN WEAR. All rights reserved. Premium Men's Clothing Brand.</p>
+          <p className="text-red-400 text-lg font-bold mb-2" style={{ fontFamily: "'Montserrat', sans-serif", fontWeight: 900 }}>URBAN WEAR</p>
+          <p className="text-gray-500 text-sm" style={{ fontFamily: "'Poppins', sans-serif" }}>© 2024 URBAN WEAR. All rights reserved. Premium Men's Clothing Brand.</p>
         </div>
       </footer>
 

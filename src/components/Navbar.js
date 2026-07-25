@@ -8,17 +8,16 @@ export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeLink, setActiveLink] = useState(null);
-  const [isDarkMode, setIsDarkMode] = useState(false);
+  const [isDarkMode, setIsDarkMode] = useState(true); // Default to dark mode for reddish-black
 
-  // Check for saved theme preference or system preference
+  // Check for saved theme preference
   useEffect(() => {
     const savedTheme = localStorage.getItem('theme');
     if (savedTheme) {
       setIsDarkMode(savedTheme === 'dark');
     } else {
-      // Check system preference
-      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      setIsDarkMode(prefersDark);
+      // Default to dark mode for reddish-black theme
+      setIsDarkMode(true);
     }
   }, []);
 
@@ -56,11 +55,11 @@ export default function Navbar() {
     <nav className={`fixed w-full z-50 transition-all duration-500 ${
       isDarkMode
         ? scrolled 
-          ? 'bg-gray-900/95 shadow-lg shadow-gray-900/50 py-2 backdrop-blur-md border-b border-gray-800' 
-          : 'bg-gray-900/90 py-4 backdrop-blur-sm'
+          ? 'bg-red-950/95 shadow-lg shadow-red-900/30 py-2 backdrop-blur-md border-b border-red-900/50' 
+          : 'bg-red-950/90 py-4 backdrop-blur-sm'
         : scrolled 
-          ? 'bg-white/95 shadow-lg shadow-amber-100/50 py-2 backdrop-blur-md border-b border-amber-100' 
-          : 'bg-gradient-to-r from-amber-50 via-cream-50 to-orange-50 py-4 backdrop-blur-sm'
+          ? 'bg-red-50/95 shadow-lg shadow-red-100/50 py-2 backdrop-blur-md border-b border-red-200' 
+          : 'bg-gradient-to-r from-red-50 via-rose-50 to-red-50 py-4 backdrop-blur-sm'
     }`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
@@ -100,8 +99,8 @@ export default function Navbar() {
                   {/* Front face */}
                   <div className={`absolute inset-0 rounded-xl shadow-xl flex items-center justify-center transform translate-z-2 border-2 ${
                     isDarkMode 
-                      ? 'bg-gradient-to-br from-purple-500 to-pink-500 border-white/20' 
-                      : 'bg-gradient-to-br from-amber-400 to-orange-500 border-white/60 shadow-amber-200'
+                      ? 'bg-gradient-to-br from-red-600 to-red-800 border-red-400/20' 
+                      : 'bg-gradient-to-br from-red-400 to-red-600 border-white/60 shadow-red-200'
                   }`}
                        style={{ transform: 'translateZ(8px)' }}>
                     <svg 
@@ -121,16 +120,16 @@ export default function Navbar() {
                   {/* Side face (3D effect) */}
                   <div className={`absolute inset-0 rounded-xl transform -translate-x-1 translate-y-1 -translate-z-2 opacity-30 ${
                     isDarkMode 
-                      ? 'bg-gradient-to-br from-purple-700 to-pink-700' 
-                      : 'bg-gradient-to-br from-amber-600 to-orange-700'
+                      ? 'bg-gradient-to-br from-red-900 to-red-950' 
+                      : 'bg-gradient-to-br from-red-600 to-red-700'
                   }`}
                        style={{ transform: 'translateZ(-4px) translateX(2px) translateY(2px)' }} />
                   
                   {/* Bottom face (3D effect) */}
                   <div className={`absolute inset-0 rounded-xl transform translate-y-2 -translate-z-2 opacity-20 ${
                     isDarkMode 
-                      ? 'bg-gradient-to-br from-purple-800 to-pink-800' 
-                      : 'bg-gradient-to-br from-amber-700 to-orange-800'
+                      ? 'bg-gradient-to-br from-red-950 to-black' 
+                      : 'bg-gradient-to-br from-red-700 to-red-800'
                   }`}
                        style={{ transform: 'translateZ(-4px) translateY(4px)' }} />
                 </motion.div>
@@ -141,15 +140,15 @@ export default function Navbar() {
                 <div className="text-xl font-black tracking-wider">
                   <span className={`text-transparent bg-clip-text ${
                     isDarkMode 
-                      ? 'bg-gradient-to-r from-purple-400 to-pink-400' 
-                      : 'bg-gradient-to-r from-amber-500 to-orange-600'
+                      ? 'bg-gradient-to-r from-red-400 to-red-300' 
+                      : 'bg-gradient-to-r from-red-500 to-red-600'
                   }`}>
                     URBAN
                   </span>
                   <span className={isDarkMode ? 'text-white' : 'text-gray-800'}>WEAR</span>
                 </div>
                 <div className={`text-xs font-medium tracking-[0.3em] -mt-1 ${
-                  isDarkMode ? 'text-gray-400' : 'text-amber-600'
+                  isDarkMode ? 'text-red-400/70' : 'text-red-600'
                 }`}>
                   STYLE
                 </div>
@@ -171,11 +170,11 @@ export default function Navbar() {
                   className={`px-3 py-2 text-sm font-medium transition-colors relative ${
                     isDarkMode
                       ? activeLink === link.name 
-                        ? 'text-white' 
-                        : 'text-gray-300 hover:text-white'
+                        ? 'text-red-300' 
+                        : 'text-red-200/70 hover:text-red-300'
                       : activeLink === link.name 
-                        ? 'text-amber-600' 
-                        : 'text-gray-600 hover:text-amber-600'
+                        ? 'text-red-600' 
+                        : 'text-gray-600 hover:text-red-600'
                   }`}
                 >
                   {link.name}
@@ -184,8 +183,8 @@ export default function Navbar() {
                       layoutId="navUnderline"
                       className={`absolute bottom-0 left-0 w-full h-0.5 rounded-full ${
                         isDarkMode 
-                          ? 'bg-gradient-to-r from-purple-500 to-pink-500' 
-                          : 'bg-gradient-to-r from-amber-400 to-orange-500'
+                          ? 'bg-gradient-to-r from-red-500 to-red-400' 
+                          : 'bg-gradient-to-r from-red-400 to-red-500'
                       }`}
                       initial={{ scaleX: 0 }}
                       animate={{ scaleX: 1 }}
@@ -203,8 +202,8 @@ export default function Navbar() {
               onClick={toggleTheme}
               className={`p-2 rounded-full transition-all ${
                 isDarkMode 
-                  ? 'bg-gray-800 text-yellow-400 hover:bg-gray-700' 
-                  : 'bg-amber-50 text-amber-600 hover:bg-amber-100'
+                  ? 'bg-red-900/50 text-red-300 hover:bg-red-900/70' 
+                  : 'bg-red-50 text-red-600 hover:bg-red-100'
               }`}
               aria-label="Toggle theme"
             >
@@ -239,8 +238,8 @@ export default function Navbar() {
               whileTap={{ scale: 0.95 }}
               className={`px-6 py-2 rounded-full text-sm font-semibold shadow-lg transition-all ${
                 isDarkMode 
-                  ? 'bg-gradient-to-r from-purple-600 to-pink-600 text-white hover:shadow-purple-500/25 hover:from-purple-700 hover:to-pink-700' 
-                  : 'bg-gradient-to-r from-amber-500 to-orange-500 text-white hover:shadow-amber-200/50 hover:from-amber-600 hover:to-orange-600'
+                  ? 'bg-gradient-to-r from-red-600 to-red-700 text-white hover:shadow-red-500/25 hover:from-red-500 hover:to-red-600' 
+                  : 'bg-gradient-to-r from-red-500 to-red-600 text-white hover:shadow-red-200/50 hover:from-red-600 hover:to-red-700'
               }`}
             >
               Shop Now
@@ -256,8 +255,8 @@ export default function Navbar() {
               onClick={toggleTheme}
               className={`p-2 rounded-full transition-all ${
                 isDarkMode 
-                  ? 'bg-gray-800 text-yellow-400 hover:bg-gray-700' 
-                  : 'bg-amber-50 text-amber-600 hover:bg-amber-100'
+                  ? 'bg-red-900/50 text-red-300 hover:bg-red-900/70' 
+                  : 'bg-red-50 text-red-600 hover:bg-red-100'
               }`}
               aria-label="Toggle theme"
             >
@@ -270,7 +269,7 @@ export default function Navbar() {
               whileTap={{ scale: 0.9 }}
               onClick={() => setIsOpen(!isOpen)}
               className={`focus:outline-none transition-colors ${
-                isDarkMode ? 'text-white hover:text-purple-400' : 'text-gray-700 hover:text-amber-600'
+                isDarkMode ? 'text-red-200 hover:text-red-400' : 'text-gray-700 hover:text-red-600'
               }`}
               aria-label="Toggle menu"
             >
@@ -296,8 +295,8 @@ export default function Navbar() {
             transition={{ duration: 0.3 }}
             className={`md:hidden overflow-hidden shadow-xl border-t ${
               isDarkMode 
-                ? 'bg-gray-900/95 backdrop-blur-md border-gray-800' 
-                : 'bg-white/95 backdrop-blur-md border-amber-100'
+                ? 'bg-red-950/95 backdrop-blur-md border-red-900/50' 
+                : 'bg-red-50/95 backdrop-blur-md border-red-200'
             }`}
           >
             <div className="px-2 pt-2 pb-4 space-y-2">
@@ -312,8 +311,8 @@ export default function Navbar() {
                     href={link.path}
                     className={`block px-3 py-2 rounded-md text-base font-medium transition-colors duration-200 ${
                       isDarkMode 
-                        ? 'text-gray-300 hover:text-white hover:bg-gray-800' 
-                        : 'text-gray-700 hover:text-amber-600 hover:bg-amber-50'
+                        ? 'text-red-200/70 hover:text-red-300 hover:bg-red-900/50' 
+                        : 'text-gray-700 hover:text-red-600 hover:bg-red-50'
                     }`}
                     onClick={() => setIsOpen(false)}
                   >
@@ -327,8 +326,8 @@ export default function Navbar() {
                 transition={{ duration: 0.3, delay: 0.2 }}
                 className={`w-full px-6 py-3 rounded-full text-sm font-semibold mt-2 shadow-lg transition-all ${
                   isDarkMode 
-                    ? 'bg-gradient-to-r from-purple-600 to-pink-600 text-white hover:shadow-purple-500/25' 
-                    : 'bg-gradient-to-r from-amber-500 to-orange-500 text-white hover:shadow-amber-200/50'
+                    ? 'bg-gradient-to-r from-red-600 to-red-700 text-white hover:shadow-red-500/25' 
+                    : 'bg-gradient-to-r from-red-500 to-red-600 text-white hover:shadow-red-200/50'
                 }`}
               >
                 Shop Now
