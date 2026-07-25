@@ -133,7 +133,7 @@ export default function ProductDetailPage({ params }) {
             </div>
           </div>
         </div>
-        <Footer />
+        
       </>
     );
   }
@@ -356,7 +356,7 @@ export default function ProductDetailPage({ params }) {
           </div>
         </div>
       </div>
-      <Footer />
+      
     </>
   );
 }
