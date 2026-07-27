@@ -46,7 +46,7 @@ const HomePage = () => {
       name: 'Premium Leather Jacket',
       brand: 'URBAN WEAR',
       price: 8999.00,
-      images: ['/number1.png'],
+      images: ['/premium leaather jacket.jpg'],
       description: 'Handcrafted genuine leather jacket with quilted lining and vintage brass zippers.'
     },
     {
@@ -54,7 +54,7 @@ const HomePage = () => {
       name: 'Slim Fit Blazer',
       brand: 'URBAN WEAR',
       price: 6499.00,
-      images: ['/number2.png'],
+      images: ['/q.avif'],
       description: 'Modern tailored blazer in stretch wool blend with notch lapel and premium buttons.'
     },
     {
@@ -62,7 +62,7 @@ const HomePage = () => {
       name: 'Street Style Hoodie',
       brand: 'URBAN WEAR',
       price: 3299.00,
-      images: ['/number3.png'],
+      images: ['/shopping.webp'],
       description: 'Oversized cotton hoodie with bold graphic print and kangaroo pocket.'
     },
     {
@@ -70,7 +70,7 @@ const HomePage = () => {
       name: 'Designer Denim Jeans',
       brand: 'URBAN WEAR',
       price: 4299.00,
-      images: ['/number4.png'],
+      images: ['/shopping (1).webp'],
       description: 'Slim-fit distressed denim with custom wash and signature leather patch.'
     },
     {
@@ -78,7 +78,7 @@ const HomePage = () => {
       name: 'Classic Oxford Shirt',
       brand: 'URBAN WEAR',
       price: 2499.00,
-      images: ['/number1.png'],
+      images: ['/download.webp'],
       description: 'Premium cotton oxford button-down with pearl buttons and crisp collar.'
     },
     {
@@ -86,7 +86,7 @@ const HomePage = () => {
       name: 'Urban Cargo Pants',
       brand: 'URBAN WEAR',
       price: 3799.00,
-      images: ['/number2.png'],
+      images: ['/STASH_POCKET_JEANS_AI_LIFESTYLE_3.webp'],
       description: 'Tactical-style cargo pants with multiple pockets and adjustable waist tabs.'
     }
   ];
