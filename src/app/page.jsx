@@ -86,7 +86,7 @@ const HomePage = () => {
       name: 'Urban Cargo Pants',
       brand: 'URBAN WEAR',
       price: 3799.00,
-      images: ['/STASH_POCKET_JEANS_AI_LIFESTYLE_3.webp'],
+      images: ['/rohan.webp'],
       description: 'Tactical-style cargo pants with multiple pockets and adjustable waist tabs.'
     }
   ];
