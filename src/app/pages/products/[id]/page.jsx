@@ -103,7 +103,7 @@ export default function ProductDetailPage({ params }) {
             <div className="bg-red-50 border border-red-200 text-red-700 px-6 py-4 rounded-xl max-w-md mx-auto text-center shadow-sm">
               <p className="mb-3">{error}</p>
               <button
-                onClick={() => router.push('/products')}
+                onClick={() => router.push('/pages/products')}
                 className="mt-2 bg-red-600 hover:bg-red-700 text-white font-medium py-2 px-4 rounded-lg text-sm transition-all duration-300 shadow hover:shadow-md"
               >
                 Back to Products
@@ -125,7 +125,7 @@ export default function ProductDetailPage({ params }) {
             <div className="bg-yellow-50 border border-yellow-200 text-yellow-700 px-6 py-4 rounded-xl max-w-md mx-auto text-center shadow-sm">
               <p className="mb-3">Product not found</p>
               <button
-                onClick={() => router.push('/products')}
+                onClick={() => router.push('/pages/products')}
                 className="mt-2 bg-yellow-600 hover:bg-yellow-700 text-white font-medium py-2 px-4 rounded-lg text-sm transition-all duration-300 shadow hover:shadow-md"
               >
                 Back to Products

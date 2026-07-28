@@ -423,7 +423,7 @@ export default function ProductsPage() {
                       transition={{ type: 'spring', stiffness: 300 }}
                       className="bg-white/80 backdrop-blur-md rounded-2xl overflow-hidden shadow-2xl hover:shadow-emerald-500/20 transition-all duration-300 border border-white/20 group"
                     >
-                      <Link href={`products/${product._id}`} className="block">
+                      <Link href={`/pages/products/${product._id}`} className="block">
                         <div className="relative h-64 overflow-hidden bg-gradient-to-br from-emerald-100 to-amber-100">
                           {product.images && product.images.length > 0 ? (
                             <>
